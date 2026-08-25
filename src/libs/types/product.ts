@@ -5,7 +5,6 @@ import {
     ProductStatus,
 } from "../enums/product.enum";
 
-
 export interface Product {
     _id: ObjectId;
     productStatus: ProductStatus;
@@ -14,14 +13,13 @@ export interface Product {
     productPrice: number;
     productLeftCount: number;
     productSize: ProductSize;
-    productVolume: number;
     productDesc?: string;
     productImages: string[];
     productViews: number;
     createAt: Date;
     updatedAt: Date;
-
 }
+
 export interface ProductInquiry {
     order: string;
     page: number;
@@ -29,6 +27,7 @@ export interface ProductInquiry {
     productCollection?: ProductCollection;
     search?: string;
 }
+
 export interface ProductInput {
     productStatus?: ProductStatus;
     productCollection: ProductCollection;
@@ -36,11 +35,11 @@ export interface ProductInput {
     productPrice: number;
     productLeftCount: number;
     productSize?: ProductSize;
-    productVolume?: number;
     productDesc?: string;
     productImages?: string[];
     productViews?: number;
 }
+
 export interface ProductUpdateInput {
     _id: ObjectId;
     productStatus?: ProductStatus;
@@ -49,7 +48,6 @@ export interface ProductUpdateInput {
     productPrice?: number;
     productLeftCount?: number;
     productSize?: ProductSize;
-    productVolume?: number;
     productDesc?: string;
     productImages?: string[];
     productViews?: number;

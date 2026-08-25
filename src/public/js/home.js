@@ -5,12 +5,15 @@ function fitElementToParent(el, padding) {
 
   function resize() {
     if (timeout) clearTimeout(timeout);
+
     anime.set(el, { scale: 1 });
+
     let pad = padding || 0,
       parentEl = el.parentNode,
       elOffsetWidth = el.offsetWidth - pad,
       parentOffsetWidth = parentEl.offsetWidth,
       ratio = parentOffsetWidth / elOffsetWidth;
+
     timeout = setTimeout(anime.set(el, { scale: ratio }), 10);
   }
 
@@ -33,7 +36,10 @@ function fitElementToParent(el, padding) {
           anime({
             targets: spherePathEls[i],
             stroke: {
-              value: ["rgba(255,75,75,1)", "rgba(80,80,80,.35)"],
+              value: [
+                "rgba(218, 166, 166, 1)",
+                "rgba(80, 80, 80, .35)",
+              ],
               duration: 500,
             },
             translateX: [2, -4],
@@ -44,12 +50,16 @@ function fitElementToParent(el, padding) {
         );
       }
     },
+
     update: function (ins) {
       animations.forEach(function (animation, i) {
-        let percent = (1 - Math.sin(i * 0.35 + 0.0022 * ins.currentTime)) / 2;
+        let percent =
+          (1 - Math.sin(i * 0.35 + 0.0022 * ins.currentTime)) / 2;
+
         animation.seek(animation.duration * percent);
       });
     },
+
     duration: Infinity,
     autoplay: false,
   });
@@ -74,19 +84,16 @@ function fitElementToParent(el, padding) {
       0
     );
 
-  const shadowAnimation = anime(
-    {
-      targets: "#sphereGradient",
-      x1: "25%",
-      x2: "25%",
-      y1: "0%",
-      y2: "75%",
-      duration: 30000,
-      easing: "easeOutQuint",
-      autoplay: false,
-    },
-    0
-  );
+  const shadowAnimation = anime({
+    targets: "#sphereGradient",
+    x1: "25%",
+    x2: "25%",
+    y1: "0%",
+    y2: "75%",
+    duration: 30000,
+    easing: "easeOutQuint",
+    autoplay: false,
+  });
 
   function init() {
     introAnimation.play();

@@ -1,51 +1,90 @@
 import express from "express";
 const routerAdmin = express.Router();
-import restaurantController from "./controllers/restaurant.controller";
+
+import coffeeshopController from "./controllers/coffeeshop.controller";
 import productController from "./controllers/product.controller";
 import makeUploader from "./libs/utils/uploader";
 
-/**Restaurant*/
-routerAdmin.get("/", restaurantController.goHome);
+/** Coffee Shop */
+
+routerAdmin.get(
+    "/",
+    coffeeshopController.goHome
+);
+
 routerAdmin
-    .get("/login", restaurantController.getLogin)
-    .post("/login", restaurantController.processLogin);
+    .get(
+        "/login",
+        coffeeshopController.getLogin
+    )
+    .post(
+        "/login",
+        coffeeshopController.processLogin
+    );
+
 routerAdmin
-    .get("/signup", restaurantController.getSignup)
+    .get(
+        "/signup",
+        coffeeshopController.getSignup
+    )
     .post(
         "/signup",
         makeUploader("members").single("memberImage"),
-        restaurantController.processSignup);
-routerAdmin.get("/logout", restaurantController.logout);
-routerAdmin.get("/check-me", restaurantController.checkAuthSession);
+        coffeeshopController.processSignup
+    );
 
-/**Product*/
+routerAdmin.get(
+    "/logout",
+    coffeeshopController.logout
+);
+
+routerAdmin.get(
+    "/check-me",
+    coffeeshopController.checkAuthSession
+);
+
+
+/** Product */
+
 routerAdmin.get(
     "/product/all",
-    restaurantController.verifyRestaurant,
+    coffeeshopController.verifyCoffeeShop,
     productController.getAllProducts
 );
+
 routerAdmin.post(
     "/product/create",
-    restaurantController.verifyRestaurant,
-    // uploadProductImage.single("productImage"),
+    coffeeshopController.verifyCoffeeShop,
     makeUploader("products").array("productImages", 5),
     productController.createNewProduct
 );
+
 routerAdmin.post(
     "/product/:id",
-    restaurantController.verifyRestaurant,
+    coffeeshopController.verifyCoffeeShop,
     productController.updateChosenProduct
 );
 
-/**User*/
+
+/** User */
+
 routerAdmin.get(
     "/user/all",
-    restaurantController.verifyRestaurant,
-    restaurantController.getUsers
+    coffeeshopController.verifyCoffeeShop,
+    coffeeshopController.getUsers
 );
+
+routerAdmin.post(
+    "/user/create",
+    coffeeshopController.verifyCoffeeShop,
+    makeUploader("members").single("memberImage"),
+    coffeeshopController.createNewUser
+);
+
 routerAdmin.post(
     "/user/edit",
-    restaurantController.verifyRestaurant,
-    restaurantController.updateChosenUser
+    coffeeshopController.verifyCoffeeShop,
+    coffeeshopController.updateChosenUser
 );
+
 export default routerAdmin;
