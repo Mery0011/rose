@@ -7,10 +7,13 @@
   flex-direction: column;
   align-items: center;
   background: linear-gradient(-45deg,
-      #2b1717,
-      #6b3e3e,
-      #c58b8b,
-      #ead8c8);
+      #4a2c1d,
+      #b8836b,
+      #e8b4bc,
+      #f3d9c4);
+  background-size: 200% 200%;
+  animation: gradient 15s ease infinite;
+  -webkit-animation: gradient 8s ease infinite;
 }
 
 .products-container a {
@@ -367,4 +370,18 @@ table th {
 
 .products-container .slider.round:before {
   border-radius: 50%;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
