@@ -4,6 +4,9 @@ const routerAdmin = express.Router();
 import coffeeshopController from "./controllers/coffeeshop.controller";
 import productController from "./controllers/product.controller";
 import makeUploader from "./libs/utils/uploader";
+import { getContacts } from "./controllers/contact.controller";
+
+routerAdmin.get("/messages", coffeeshopController.verifyCoffeeShop, getContacts);
 
 /** Coffee Shop */
 

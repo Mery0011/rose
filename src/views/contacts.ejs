@@ -1,0 +1,33 @@
+<%- include('includes/header') %>
+<body>
+  <main class="container py-4">
+    <nav class="nav mb-4" aria-label="Admin navigation">
+      <a class="nav-link" href="/admin">Home</a>
+      <a class="nav-link" href="/admin/product/all">Menu</a>
+      <a class="nav-link" href="/admin/user/all">Users</a>
+      <a class="nav-link active" href="/admin/messages" aria-current="page">Messages</a>
+      <a class="nav-link" href="/admin/logout">Logout</a>
+    </nav>
+    <h1>Contact messages</h1>
+    <p>Newest messages appear first.</p>
+    <% if (!contacts.length) { %>
+      <p>No messages yet.</p>
+    <% } %>
+    <% contacts.forEach(function(contact) { %>
+      <article class="card mb-3">
+        <div class="card-body">
+          <h2 class="h5"><%= contact.name %></h2>
+          <p class="mb-1"><%= contact.email %></p>
+          <p class="text-muted"><%= new Date(contact.createdAt).toLocaleString('en-GB', { timeZone: 'Asia/Seoul' }) %> (KST)</p>
+          <p style="white-space: pre-wrap; overflow-wrap: anywhere"><%= contact.message %></p>
+        </div>
+      </article>
+    <% }); %>
+    <nav aria-label="Message pages">
+      <% if (page > 1) { %><a class="btn btn-outline-secondary" href="/admin/messages?page=<%= page - 1 %>">Previous</a><% } %>
+      <span class="mx-2">Page <%= page %></span>
+      <% if (hasNext) { %><a class="btn btn-outline-secondary" href="/admin/messages?page=<%= page + 1 %>">Next</a><% } %>
+    </nav>
+  </main>
+</body>
+<%- include('includes/footer') %>

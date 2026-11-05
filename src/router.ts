@@ -5,6 +5,9 @@ import memberController from "./controllers/member.controller";
 import makeUploader from "./libs/utils/uploader";
 import productController from "./controllers/product.controller";
 import orderController from "./controllers/order.controller";
+import { sendContact } from "./controllers/contact.controller";
+
+router.post("/contact", sendContact);
 
 // router.get("/", memberController.goHome);
 
