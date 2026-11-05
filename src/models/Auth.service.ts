@@ -34,10 +34,12 @@ class AuthService {
     }
 
     public async checkAuth(token: string): Promise<Member> {
-        const result: Member = (await jwt.verify(
-            token,
-            this.secretToken
-        )) as Member;
+        let result: Member;
+        try {
+            result = jwt.verify(token, this.secretToken) as Member;
+        } catch {
+            throw new Errors(HttpCode.UNAUTHORIZED, Message.NOT_AUTHENTICATED);
+        }
         console.log(`--- [AUTH] memberNick: ${result.memberNick} ---`);
         return result;
     }

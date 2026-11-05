@@ -30,7 +30,6 @@ router.post(
 
 router.post(
     "/member/logout",
-    memberController.verifyAuth,
     memberController.logout
 );
 
